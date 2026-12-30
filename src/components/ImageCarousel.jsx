@@ -25,7 +25,7 @@ const ImageCarousel = () => {
       modules={[Autoplay, Pagination, Navigation]}
       className="image-carousel"
     >
-      {[palaceImage, iwoDayImage, image2, image1, image4].map((img, index) => (
+      {[image4, palaceImage, iwoDayImage, image2, image1 ].map((img, index) => (
         <SwiperSlide key={index}>
           <img
             loading="lazy"
