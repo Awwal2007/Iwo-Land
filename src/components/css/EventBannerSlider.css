@@ -1,36 +1,16 @@
 .event-slider {
   width: 100%;
-  height: 100%;
-  flex: 1;
   overflow: hidden;
   border-radius: var(--radius-lg);
   background: var(--royal-navy);
   margin-bottom: 0 !important;
 }
 
-.event-slider .slick-list,
-.event-slider .slick-track {
-  height: 100%;
-}
-
-.event-slider .slick-track {
-  display: flex;
-}
-
-.event-slider .slick-slide {
-  height: auto;
-}
-
-.event-slider .slick-slide > div {
-  height: 100%;
-}
-
 .event-banner {
   position: relative;
   display: block;
   width: 100%;
-  height: 100%;
-  min-height: 430px;
+  height: 380px;
   overflow: hidden;
 }
 
@@ -115,7 +95,7 @@
 .skeleton-banner {
   position: relative;
   width: 100%;
-  height: 430px;
+  height: 380px;
   border-radius: var(--radius-lg);
   overflow: hidden;
   background-color: #e5e7eb;
@@ -147,8 +127,7 @@
 @media (max-width: 768px) {
   .event-banner,
   .skeleton-banner {
-    height: 300px;
-    min-height: 300px;
+    height: 250px;
   }
 
   .banner-overlay {
