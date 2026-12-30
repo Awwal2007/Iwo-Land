@@ -4,8 +4,8 @@ import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 
-import image1 from "../assets/images (4).jpg";
-import image2 from "../assets/images (2).jpg";
+import image1 from "../assets/telu and governor.jpeg";
+import image2 from "../assets/images (4).jpg";
 import image3 from "../assets/skdfjdjksldfd.jpg";
 import image4 from "../assets/687cb3f3621b80.57544337Processed.jpg";
 
