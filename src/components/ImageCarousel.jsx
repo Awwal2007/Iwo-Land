@@ -6,8 +6,9 @@ import "swiper/css/navigation";
 
 import image1 from "../assets/telu and governor.jpeg";
 import image2 from "../assets/images (4).jpg";
-import image3 from "../assets/skdfjdjksldfd.jpg";
 import image4 from "../assets/687cb3f3621b80.57544337Processed.jpg";
+import palaceImage from "../assets/aafin-olodumare-palace.jpg";
+import iwoDayImage from "../assets/iwo-day-celebration.jpg";
 
 const ImageCarousel = () => {
   return (
@@ -24,7 +25,7 @@ const ImageCarousel = () => {
       modules={[Autoplay, Pagination, Navigation]}
       className="image-carousel"
     >
-      {[image2, image1, image3, image4].map((img, index) => (
+      {[palaceImage, iwoDayImage, image2, image1, image4].map((img, index) => (
         <SwiperSlide key={index}>
           <img
             loading="lazy"
