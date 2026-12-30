@@ -27,7 +27,11 @@ const Header = () => {
   const isActive = (path) => {
     if (path === '/') return currentPath === '/';
     if (path === '/blogs') {
-      return currentPath === '/blogs' || currentPath.startsWith('/singleblog');
+      return (
+        currentPath === '/blogs' ||
+        currentPath.startsWith('/news/') ||
+        currentPath.startsWith('/singleblog/')
+      );
     }
     return currentPath === path;
   };

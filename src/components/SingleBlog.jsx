@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, useNavigate, useLocation, Link } from "react-router-dom";
 import Skeleton from "@mui/material/Skeleton";
 import SEO from "./SEO";
 import "./css/SingleBlog.css";
@@ -10,12 +10,25 @@ import { toast } from "sonner";
 
 const SingleBlog = () => {
   const { singleNews, getNewsById, singleNewsLoading } = useNews();
-  const { id } = useParams();
+  const { slug } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
-    getNewsById(id);
-  }, [id, getNewsById]);
+    if (slug) {
+      getNewsById(slug);
+    }
+  }, [slug, getNewsById]);
+
+  // Redirect legacy /singleblog/:id or ObjectId URLs to the canonical /news/:slug URL
+  useEffect(() => {
+    if (singleNews?.slug) {
+      const canonicalPath = `/news/${singleNews.slug}`;
+      if (location.pathname !== canonicalPath) {
+        navigate(canonicalPath, { replace: true });
+      }
+    }
+  }, [singleNews?.slug, location.pathname, navigate]);
 
   // Calculate estimated read time
   const readTime = useMemo(() => {
@@ -92,13 +105,15 @@ const SingleBlog = () => {
     description: description,
   };
 
+  const canonicalSlug = singleNews.slug || slug;
+
   return (
     <div className="single-blog-wrapper">
       <SEO 
         title={title}
         description={description?.substring(0, 160)}
         image={mainImage}
-        url={`https://iwoland.com/singleblog/${id}`}
+        url={`https://iwoland.com/news/${canonicalSlug}`}
         type="article"
         schema={newsSchema}
       />

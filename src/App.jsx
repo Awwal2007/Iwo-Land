@@ -44,7 +44,8 @@ const AppContent = () => {
     { path: "/about-iwoland" },
     { path: "/leadership" },
     { path: "/gallery" },
-    { path: "/singleblog/:id" },
+    { path: "/news/:slug" },
+    { path: "/singleblog/:slug" },
     { path: "/admin-login" },
     // { path: "/admin-signup" },
     { path: "/admin" },
@@ -70,7 +71,8 @@ const AppContent = () => {
             <Route path='/leadership' element={<Leadership />} />
             <Route path='/blogs' element={<Blogs />} />
             <Route path='/gallery' element={<Gallery />} />
-            <Route path='/singleblog/:id' element={<SingleBlog />} />
+            <Route path='/news/:slug' element={<SingleBlog />} />
+            <Route path='/singleblog/:slug' element={<SingleBlog />} />
             <Route path='/admin-login' element={<AdminLogin />} />
             {/* <Route path='/admin-signup' element={<AdminSignup />} /> */}
             

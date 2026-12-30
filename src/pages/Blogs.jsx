@@ -113,7 +113,7 @@ const Blogs = () => {
                   return (
                     <Link
                       aria-label={`Read more about ${item.title}`}
-                      to={`/singleblog/${item?._id}`}
+                      to={`/news/${item?.slug || item?._id}`}
                       key={item?._id}
                       className="event-card-container"
                     >

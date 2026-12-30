@@ -46,7 +46,7 @@ const EventBannerSlider = () => {
     <Slider {...settings} className="event-slider">
       {news.slice(0, 6).map((slide) => (
         <div key={slide._id}>
-          <Link to={`/singleblog/${slide._id}`} className="event-banner">
+          <Link to={`/news/${slide.slug || slide._id}`} className="event-banner">
             <img
               loading="lazy"
               src={slide.mainImage}

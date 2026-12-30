@@ -54,7 +54,7 @@ function CustomMarquee() {
               display: 'inline-block',
             }}
           />
-          <Link to={`/singleblog/${newsItem?._id}`}>{newsItem?.title}</Link>
+          <Link to={`/news/${newsItem?.slug || newsItem?._id}`}>{newsItem?.title}</Link>
         </span>
       ))}
     </Marquee>

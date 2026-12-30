@@ -22,11 +22,11 @@ async function generateSitemap() {
 
     // 📰 Fetch dynamic blog pages
     const { data } = await axios.get(API_URL);
-    const news = data || [];
+    const items = data?.news || [];
 
-    news.news.forEach((item) => {
+    items.forEach((item) => {
       sitemap.write({
-        url: `/singleblog/${item?._id}`, // 👈 adjust if your route uses a slug
+        url: `/news/${item?.slug || item?._id}`,
         changefreq: "weekly",
         priority: 0.8,
         lastmodISO: new Date(item?.date || Date.now()).toISOString(),

@@ -25,7 +25,7 @@ const MissedArticles = () => {
         <div className="missed-grid">
           {articles.map((article) => (
             <Link
-              to={`/singleblog/${article?._id}`}
+              to={`/news/${article?.slug || article?._id}`}
               key={article?._id}
               className="missed-card"
             >
