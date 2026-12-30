@@ -22,13 +22,15 @@ const SingleBlog = () => {
 
   // Redirect legacy /singleblog/:id or ObjectId URLs to the canonical /news/:slug URL
   useEffect(() => {
-    if (singleNews?.slug) {
-      const canonicalPath = `/news/${singleNews.slug}`;
-      if (location.pathname !== canonicalPath) {
-        navigate(canonicalPath, { replace: true });
-      }
+    if (singleNewsLoading || !singleNews?.slug) return;
+    const matchesCurrentParam = singleNews.slug === slug || singleNews._id === slug;
+    if (!matchesCurrentParam) return;
+
+    const canonicalPath = `/news/${singleNews.slug}`;
+    if (location.pathname !== canonicalPath) {
+      navigate(canonicalPath, { replace: true });
     }
-  }, [singleNews?.slug, location.pathname, navigate]);
+  }, [singleNewsLoading, singleNews, slug, location.pathname, navigate]);
 
   // Calculate estimated read time
   const readTime = useMemo(() => {

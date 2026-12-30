@@ -92,7 +92,8 @@ export const NewsProvider = ({ children }) => {
   const getNewsById = useCallback(async (id) => {
     try {
       setSingleNewsLoading(true);
-      const res = await fetch(`${baseUrl}/news/${id}`);
+      setSingleNews(null);
+      const res = await fetch(`${baseUrl}/news/${encodeURIComponent(id)}`);
       const data = await res.json();
 
       if (data.status === 'success') {
