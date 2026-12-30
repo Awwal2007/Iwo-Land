@@ -73,7 +73,10 @@
   }
 
   .carousel .swiper-wrapper,
-  .carousel .swiper-slide,
+  .carousel .swiper-slide {
+    height: 100%;
+  }
+
   .carousel .image-carousel img {
     width: 100%;
     height: 100%;
