@@ -9,8 +9,8 @@
 
 .single-blog-content-layout {
   display: grid;
-  grid-template-columns: 1fr 320px;
-  gap: 50px;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 36px;
   align-items: start;
 }
 

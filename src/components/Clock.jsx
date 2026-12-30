@@ -1,5 +1,5 @@
-// src/components/Clock.jsx
 import { useEffect, useState } from "react";
+import { FaRegCalendarAlt, FaRegClock } from "react-icons/fa";
 
 function Clock() {
   const [currentTime, setCurrentTime] = useState(new Date());
@@ -7,26 +7,35 @@ function Clock() {
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentTime(new Date());
-    }, 1000); // updates every second
+    }, 1000);
 
-    return () => clearInterval(timer); // cleanup
+    return () => clearInterval(timer);
   }, []);
 
-  // Format options
   const dateOptions = {
-    weekday: "long",   // e.g., Sunday
-    year: "numeric",   // e.g., 2025
-    month: "long",     // e.g., June
-    day: "numeric",    // e.g., 20
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
   };
 
   const formattedDate = currentTime.toLocaleDateString("en-US", dateOptions);
-  const formattedTime = currentTime.toLocaleTimeString("en-US");
+  const formattedTime = currentTime.toLocaleTimeString("en-US", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  });
 
   return (
-    <div style={{color: 'white', display: "flex", gap: "10px"}} className="text-center p-4">
-      <p id="date" style={{padding: "3px"}} className="text-xl font-medium">{formattedDate}</p>
-      <p id="time" className="text-2xl font-bold mt-2">{formattedTime}</p>
+    <div className="utility-clock">
+      <span id="date" className="clock-date">
+        <FaRegCalendarAlt aria-hidden="true" />
+        <span>{formattedDate}</span>
+      </span>
+      <span id="time" className="clock-time">
+        <FaRegClock aria-hidden="true" />
+        <span>{formattedTime}</span>
+      </span>
     </div>
   );
 }

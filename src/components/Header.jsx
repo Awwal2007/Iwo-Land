@@ -1,71 +1,123 @@
-import React, { useRef } from 'react';
-import './css/Header.css'
+import React, { useState, useEffect } from 'react';
+import './css/Header.css';
 import { Link, useLocation } from 'react-router-dom';
-
-import Clock from "../components/Clock";
-import backgroundImage from '../assets/Gold Background2.jpg'
-import Button from '@mui/material/Button';
-import Menu from '@mui/material/Menu';
-import MenuItem from '@mui/material/MenuItem';
-import Fade from '@mui/material/Fade';
-import { TiHome } from "react-icons/ti";
-import { FaSearch } from "react-icons/fa";
+import Clock from '../components/Clock';
+import backgroundImage from '../assets/Gold Background2.jpg';
+import { TiHome } from 'react-icons/ti';
+import { FaBars, FaTimes } from 'react-icons/fa';
 import TypingEffect from './TypeAnimation';
 
+const NAV_ITEMS = [
+  { path: '/', label: 'Home' },
+  { path: '/about-iwoland', label: 'About Iwoland' },
+  { path: '/leadership', label: 'Leadership' },
+  { path: '/blogs', label: 'News & Updates' },
+  { path: '/gallery', label: 'Gallery' },
+];
+
 const Header = () => {
-    const detailsRef = useRef(null);
-    const location = useLocation();
-    const currentPath = location.pathname;
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
+  const currentPath = location.pathname;
 
-    const isActive = (path) => currentPath === path ? 'button active' : 'button';
-    
-    const handleLinkClick = () => {
-        if (detailsRef.current) {
-            detailsRef.current.open = false; // close the <details>
-        }
-    };
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [currentPath]);
 
-    
-    return (
-        <>
-        <header className='header-container'>
-            <div className='clock-container'>
-                <Clock/>
+  const isActive = (path) => {
+    if (path === '/') return currentPath === '/';
+    if (path === '/blogs') {
+      return currentPath === '/blogs' || currentPath.startsWith('/singleblog');
+    }
+    return currentPath === path;
+  };
+
+  return (
+    <header className="site-header">
+      {/* Top Utility Bar */}
+      <div className="top-utility-bar">
+        <div className="header-inner utility-inner">
+          <Clock />
+          <div className="utility-badge">Official Portal &bull; Osun State, Nigeria</div>
+        </div>
+      </div>
+
+      {/* Royal Kingdom Banner */}
+      <div
+        className="kingdom-banner"
+        style={{
+          backgroundImage: `linear-gradient(120deg, rgba(20, 33, 61, 0.86) 0%, rgba(20, 33, 61, 0.62) 55%, rgba(143, 107, 41, 0.68) 100%), url(${backgroundImage})`,
+        }}
+      >
+        <div className="header-inner kingdom-banner-inner">
+          <Link to="/" className="brand-block">
+            <span className="brand-eyebrow">The Ancient Kingdom of</span>
+            <h1 className="brand-title">Iwo Land</h1>
+            <div className="brand-motto-wrap">
+              <TypingEffect />
             </div>
-            <div style={{background: `url(${backgroundImage})`, objectFit: "unset", backgroundSize: "cover", backgroundRepeat: "no-repeat" }} className='kingdom-name' >
-                <h2 style={{marginBottom: "10px", fontSize: "35px"}}>Iwo Land</h2>
-                {/* <p>"The child who listens to prospers"</p> */}
-                <TypingEffect />
+          </Link>
+        </div>
+      </div>
+
+      {/* Primary Navigation Bar */}
+      <nav className="main-nav-bar" aria-label="Main Navigation">
+        <div className="header-inner nav-inner">
+          <div className="desktop-nav">
+            <Link
+              to="/"
+              className={`nav-link nav-home-icon ${isActive('/') ? 'active' : ''}`}
+              aria-label="Home"
+            >
+              <TiHome size={22} />
+            </Link>
+            {NAV_ITEMS.map((item) => (
+              <Link
+                key={item.path}
+                to={item.path}
+                className={`nav-link ${isActive(item.path) ? 'active' : ''}`}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+
+          <div className="mobile-nav-bar">
+            <Link to="/" className="mobile-brand">
+              Iwo Land
+            </Link>
+            <button
+              type="button"
+              className="mobile-menu-toggle"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-expanded={mobileOpen}
+              aria-label="Toggle navigation menu"
+            >
+              {mobileOpen ? <FaTimes size={18} /> : <FaBars size={18} />}
+              <span>{mobileOpen ? 'Close' : 'Menu'}</span>
+            </button>
+          </div>
+        </div>
+
+        {mobileOpen && (
+          <div className="mobile-drawer">
+            <div className="header-inner mobile-drawer-links">
+              {NAV_ITEMS.map((item) => (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`mobile-nav-link ${isActive(item.path) ? 'active' : ''}`}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              ))}
             </div>
-            <div className='nav-bar'>
-                <div className='desktop-nav'>
-                    <div><Button component={Link} to='/' className='button active'><TiHome size={28} /></Button></div>
-                    <div><Button component={Link} to='/' className={isActive('/')}>Home</Button></div>
-                    <div><Button component={Link} to='/about-iwoland' className={isActive('/about-iwoland')}>About Iwoland</Button></div>
-                    <div><Button component={Link} to='/leadership' className={isActive('/leadership')}>Leadership</Button></div>
-                    <div><Button component={Link} to='/blogs' className={isActive('/blogs')}>News & Updates</Button></div>
-                    <div><Button component={Link} to='/gallery' className={isActive('/gallery')}>Gallery</Button></div>
-                    {/* <div style={{ flex: "1" }}><Button component={Link} to='/resources' className={isActive('/resources')}>RESOURCES AND HELP</Button></div> */}
-                    {/* <div className='search-button'><FaSearch size={18} /></div> */}
-                </div>
+          </div>
+        )}
+      </nav>
+    </header>
+  );
+};
 
-                <div className='mobile-nav'>
-                    <details ref={detailsRef}>
-                    <summary>☰ Menu</summary>
-                    <div className='mobile-menu'>
-                        <Button component={Link} to='/about-iwoland' className={isActive('/about-iwoland')} onClick={handleLinkClick}>About Iwoland</Button>
-                        <Button component={Link} to='/leadership' className={isActive('/leadership')} onClick={handleLinkClick}>Leadership</Button>
-                        <Button component={Link} to='/blogs' className={isActive('/blogs')} onClick={handleLinkClick}>News & Updates</Button>
-                        <Button component={Link} to='/gallery' className={isActive('/gallery')} onClick={handleLinkClick}>Gallery</Button>
-                        {/* <Button component={Link} to='/resources' className={isActive('/resources')}>RESOURCES AND HELP</Button> */}
-                    </div>
-                    </details>
-                </div>
-            </div>
-        </header>
-        </>
-    );
-}
-
-
-export default Header
+export default Header;

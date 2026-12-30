@@ -1,87 +1,99 @@
+.royal-banner {
+  background: linear-gradient(135deg, var(--royal-navy) 0%, #1d325e 65%, #8f6b29 100%);
+  padding: 40px 32px;
+  border-radius: var(--radius-lg);
+  border-bottom: 4px solid var(--royal-gold);
+  text-align: center;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-md);
+}
+
+.royal-crown-label {
+  display: inline-block;
+  font-family: var(--head-font);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--royal-gold-light);
+  margin-bottom: 10px;
+}
+
 .royal-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 2.8rem;
-    font-weight: 800;
-    color: #1a1a1a;
-    margin-bottom: 15px;
-    letter-spacing: -0.01em;
+  font-family: var(--display-font);
+  font-size: clamp(1.65rem, 3vw, 2.45rem);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 10px;
+  line-height: 1.2;
 }
 
 .royal-subtitle {
-    font-family: var(--menu-font);
-    font-size: 1.4rem;
-    font-weight: 500;
-    color: var(--main-color);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+  font-family: var(--head-font);
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88) !important;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center !important;
+  margin: 0 !important;
 }
 
 .leadership-text-section {
-    margin-bottom: 60px;
+  margin-bottom: 16px;
 }
 
 .sub-header-line {
-    font-family: 'Playfair Display', serif;
-    font-size: 2rem;
-    font-weight: 700;
-    color: #222;
-    padding-bottom: 10px;
-    border-bottom: 3px solid var(--main-color);
-    display: inline-block;
-    margin-bottom: 25px;
+  font-family: var(--display-font);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--royal-navy);
+  padding-bottom: 8px;
+  border-bottom: 3px solid var(--royal-gold);
+  display: inline-block;
+  margin-bottom: 18px;
 }
 
 .editorial-subhead {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #333;
-    margin-top: 40px;
-    margin-bottom: 15px;
-}
-
-.leadership-text-section p {
-    font-family: 'Work Sans', sans-serif;
-    font-size: 1.1rem;
-    line-height: 1.8;
-    color: #555;
-    margin-bottom: 20px;
-    text-align: justify;
+  font-family: var(--display-font);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--royal-navy);
+  margin-top: 24px;
+  margin-bottom: 8px;
 }
 
 .official-inquiry-box {
-    background-color: #fdfaf5;
-    padding: 35px;
-    border-radius: 16px;
-    border-left: 6px solid var(--main-color);
-    margin-top: 50px;
+  background-color: var(--royal-gold-soft);
+  padding: 24px 28px;
+  border-radius: var(--radius-md);
+  border-left: 5px solid var(--royal-gold);
+  margin-top: 12px;
 }
 
 .official-inquiry-box h4 {
-    font-family: var(--head-font);
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: #222;
-    margin-bottom: 10px;
+  font-family: var(--head-font);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--royal-navy);
+  margin: 0 0 8px;
+  border-bottom: none;
+  padding-bottom: 0;
 }
 
 .official-inquiry-box p {
-    font-family: var(--menu-font);
-    font-size: 1rem;
-    color: #666;
-    line-height: 1.6;
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin: 0;
 }
 
 @media (max-width: 768px) {
-    .royal-title {
-        font-size: 1.8rem;
-    }
+  .royal-banner {
+    padding: 28px 20px;
+  }
 
-    .royal-subtitle {
-        font-size: 1.1rem;
-    }
-
-    .sub-header-line {
-        font-size: 1.6rem;
-    }
+  .sub-header-line {
+    font-size: 1.45rem;
+  }
 }

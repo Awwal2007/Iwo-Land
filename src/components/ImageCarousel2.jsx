@@ -12,10 +12,10 @@ import image4 from "../assets/547194733_1233075732166059_7512918984931517503_n.j
 const ImageCarousel2 = () => {
   return (
     <Swiper
-      spaceBetween={30}
+      spaceBetween={0}
       centeredSlides={true}
       autoplay={{
-        delay: 4000,
+        delay: 4500,
         disableOnInteraction: false,
       }}
       loop={true}
@@ -29,9 +29,7 @@ const ImageCarousel2 = () => {
           <img
             loading="lazy"
             src={img}
-            alt='Iwo Land Images'
-            style={{ width: "100%", height: "400px", objectFit: "cover",
-              touchAction: "auto", }}
+            alt={`The Iwo People ${index + 1}`}
           />
         </SwiperSlide>
       ))}

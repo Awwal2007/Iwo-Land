@@ -20,59 +20,53 @@ const EventBannerSlider = () => {
     arrows: false,
   };
 
-  // ✅ Skeleton UI while loading
   if (loading) {
     return (
       <div className="skeleton-banner-wrapper">
-        {[...Array(1)]
-        .map((_, index) => (
-          <div key={index} className="skeleton-banner">
-            <div className="skeleton-banner-image" />
-            <div className="skeleton-banner-content">
-              <div className="skeleton-line title" />
-              <div className="skeleton-line short" />
-            </div>
+        <div className="skeleton-banner">
+          <div className="skeleton-banner-image" />
+          <div className="skeleton-banner-content">
+            <div className="skeleton-line title" />
+            <div className="skeleton-line short" />
           </div>
-        ))}
+        </div>
       </div>
     );
   }
 
-  // ✅ Fallback if no news available
   if (!loading && news.length === 0) {
     return (
       <div className="no-banner">
-        <p>No event banners available yet.</p>
+        <p>No featured news stories available yet.</p>
       </div>
     );
   }
 
-  // ✅ Actual slider
   return (
     <Slider {...settings} className="event-slider">
-      {news      
-      .slice(0,6)
-      .map((slide) => (
-        <div className="event-banner" key={slide._id}>
-          <img
-            loading="lazy"
-            src={slide.mainImage}
-            alt={slide.title}
-            className="banner-image"
-          />
-          <div className="banner-overlay">
-            <h1 className="banner-title">{slide.title}</h1>
-            <div className="banner-meta">
-              <span>
-                🗓{" "}
-                {new Date(slide.date).toLocaleDateString(undefined, {
-                  year: "numeric",
-                  month: "long",
-                  day: "numeric",
-                })}
-              </span>
+      {news.slice(0, 6).map((slide) => (
+        <div key={slide._id}>
+          <Link to={`/singleblog/${slide._id}`} className="event-banner">
+            <img
+              loading="lazy"
+              src={slide.mainImage}
+              alt={slide.title}
+              className="banner-image"
+            />
+            <div className="banner-overlay">
+              <span className="banner-tag">Featured Story</span>
+              <h2 className="banner-title">{slide.title}</h2>
+              <div className="banner-meta">
+                <span>
+                  {new Date(slide.date).toLocaleDateString(undefined, {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                  })}
+                </span>
+              </div>
             </div>
-          </div>
+          </Link>
         </div>
       ))}
     </Slider>

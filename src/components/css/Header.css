@@ -1,104 +1,273 @@
-:root{
-  --main-color : #202f5b;
-  --main-color-shade: #1151d3;
-  --head-font: "Montserrat", sans-serif;
-  --menu-font: "Work Sans", sans-serif;
-  --white-shade: #bec3cf;
-}
-.header-container{
-    width: 100%;
-    background-color: var(--main-color);
-}
-.clock-container{
-    padding: 10px var(--pad);
-}
-.kingdom-name{
-    width: 100%;
-    height: 150px;
-    /* object-fit: cover; */
-    color: white !important;
-    padding: 30px var(--pad);
-    font-family: "Montserrat", sans-serif;
-    /* font-size: 20px; */
-}
-.nav-bar{
-    padding: 0px var(--pad);
-    display: flex !important;
-}
-.nav-bar .button{
-    color: #bec3cf;
-    font-family: var(--head-font);
-    font-weight: 650;
-    font-size: 16px;
-    border-radius: 0px;
-    padding: 10px 17px;
-}
-.nav-bar .search-button{
-    color: #bec3cf;
-    font-family: var(--head-font);
-    font-weight: 650;
-    font-size: 16px;
-    border-radius: 0px;
-    padding: 10px 17px;
+.site-header {
+  width: 100%;
+  background-color: var(--royal-navy);
+  box-shadow: 0 4px 20px rgba(20, 33, 61, 0.14);
+  position: relative;
+  z-index: 100;
 }
 
-.nav-bar .button:hover{
-    background: var(--main-color-shade);
-    color: #fff;
+.header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--pad);
 }
-.active{
-    background: #1151d3 !important;
-    color: #fff !important;
+
+/* Top Utility Bar */
+.top-utility-bar {
+  background-color: #0d172b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 8px 0;
 }
-/* Ensure flex layout for desktop */
+
+.utility-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.utility-clock {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.clock-date,
+.clock-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.clock-time {
+  background: rgba(176, 136, 62, 0.22);
+  border: 1px solid rgba(212, 175, 99, 0.35);
+  color: #f7e4b6;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.utility-badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--royal-gold-light);
+}
+
+/* Royal Kingdom Banner */
+.kingdom-banner {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 36px 0;
+  border-bottom: 3px solid var(--royal-gold);
+}
+
+.kingdom-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.brand-eyebrow {
+  font-family: var(--head-font);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--royal-gold-light);
+}
+
+.brand-title {
+  font-family: var(--display-font);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+.brand-motto-wrap {
+  min-height: 24px;
+}
+
+.kingdom-motto {
+  font-family: var(--menu-font);
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  font-style: italic;
+}
+
+/* Main Navigation Bar */
+.main-nav-bar {
+  background-color: var(--royal-navy);
+  position: sticky;
+  top: 0;
+  z-index: 120;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
 .desktop-nav {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
   width: 100%;
 }
 
-/* Hide mobile nav by default */
-.mobile-nav {
-  display: none;
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 20px;
+  color: rgba(255, 255, 255, 0.84);
+  font-family: var(--head-font);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  position: relative;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-/* Responsive styles */
-@media screen and (max-width: 768px) {
-  .kingdom-name{
+.nav-home-icon {
+  padding: 13px 16px;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background-color: var(--royal-gold);
+  transform: scaleX(0);
+  transition: transform 0.22s ease;
+}
+
+.nav-link:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.nav-link.active {
+  color: #ffffff;
+  background-color: rgba(176, 136, 62, 0.22);
+}
+
+/* Mobile Nav */
+.mobile-nav-bar {
+  display: none;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+
+.mobile-brand {
+  font-family: var(--display-font);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.mobile-menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 175, 99, 0.5);
+  background: rgba(176, 136, 62, 0.2);
+  color: #ffffff;
+  font-family: var(--head-font);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mobile-drawer {
+  background: #0f1b33;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 10px 0 16px;
+}
+
+.mobile-drawer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobile-nav-link {
+  padding: 12px 14px;
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.88);
+  font-family: var(--head-font);
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link.active {
+  background-color: var(--royal-gold);
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .utility-inner {
+    justify-content: center;
     text-align: center;
-   }
+  }
+
+  .utility-badge {
+    display: none;
+  }
+
+  .kingdom-banner {
+    padding: 26px 0;
+  }
+
+  .kingdom-banner-inner {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .brand-block {
+    align-items: center;
+  }
+
   .desktop-nav {
     display: none;
   }
 
-  .mobile-nav {
-    display: block;
-    width: 100%;
-    padding: 10px 20px;
-  }
-
-  .mobile-nav summary {
-    font-size: 18px;
-    font-weight: 600;
-    cursor: pointer;
-    color: white;
-    background-color: var(--main-color-shade);
-    padding: 10px;
-    border-radius: 5px;
-  }
-
-  .mobile-menu {
+  .mobile-nav-bar {
     display: flex;
-    flex-direction: column;
-    background-color: var(--main-color);
-    border-top: 1px solid var(--white-shade);
-    margin-top: 8px;
-  }
-
-  .mobile-menu .button {
-    justify-content: flex-start;
-    text-align: left;
-    padding: 12px 16px;
-    border-bottom: 1px solid #334;
   }
 }

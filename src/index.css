@@ -1,51 +1,120 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Outfit:wght@452&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
-/* @import "tailwindcss"; */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400&family=Work+Sans:wght@400;500;600;700&display=swap');
 
-
-
-
-.work-sans {
-  font-family: "Work Sans", sans-serif;
-  font-optical-sizing: auto;
-  /* font-weight: ; */
-  font-style: normal;
-}
-*{
+* {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-:root{
-  --main-color: #ab833b;
-  --main-color-shade: #1151d3;
+:root {
+  /* Core Royal Palette */
+  --royal-navy: #14213d;
+  --royal-navy-light: #1e325c;
+  --royal-gold: #b0883e;
+  --royal-gold-dark: #8f6b29;
+  --royal-gold-light: #d4af63;
+  --royal-gold-soft: #f9f4ea;
+  --accent-blue: #1d4ed8;
+
+  /* Backward-compatible aliases */
+  --main-color: #b0883e;
+  --main-color-shade: #1d4ed8;
+  --white-shade: #f3f4f6;
+
+  /* Surfaces & Text */
+  --bg-page: #f4f5f7;
+  --bg-surface: #ffffff;
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-muted: #6b7280;
+  --border-subtle: #e5e7eb;
+
+  /* Typography */
+  --display-font: "Playfair Display", Georgia, serif;
   --head-font: "Montserrat", sans-serif;
   --menu-font: "Work Sans", sans-serif;
-  --white-shade: #f3eeee;
-  --pad: 45px;
+
+  /* Layout & Elevation */
+  --max-width: 1320px;
+  --pad: 40px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 2px 8px rgba(20, 33, 61, 0.05);
+  --shadow-md: 0 8px 24px rgba(20, 33, 61, 0.08);
+  --shadow-lg: 0 16px 40px rgba(20, 33, 61, 0.12);
 }
 
-@media (max-width: 768px) {
-  :root{
-    --pad: 8px !important;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
-
-html body{
-  overflow: auto;
-  background-color: #eeeeee;
-  /* padding: 10px 20px; */
-  font-family: "Work Sans", sans-serif;
+html,
+body {
+  overflow-x: hidden;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--menu-font);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
-a{
+
+a {
   text-decoration: none;
   color: inherit;
 }
 
-@media (max-width: 768px) {
-  :root{
-    --pad: 20px
+img {
+  max-width: 100%;
+}
+
+.work-sans {
+  font-family: var(--menu-font);
+}
+
+.sidebar-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Swiper custom accent */
+.swiper-button-next,
+.swiper-button-prev {
+  color: #ffffff !important;
+  background: rgba(20, 33, 61, 0.55);
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50%;
+  backdrop-filter: blur(4px);
+  transition: background 0.2s ease;
+}
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  font-size: 16px !important;
+  font-weight: 700;
+}
+
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+  background: var(--royal-gold);
+}
+
+.swiper-pagination-bullet-active {
+  background: var(--royal-gold) !important;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --pad: 24px;
   }
 }
 
+@media (max-width: 768px) {
+  :root {
+    --pad: 16px;
+  }
+}

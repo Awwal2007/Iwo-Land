@@ -1,22 +1,22 @@
 import { TypeAnimation } from 'react-type-animation';
 
 const TypingEffect = () => {
-return (
+  return (
     <TypeAnimation
-    sequence={[
-        '"The child who listens to prospers"', 
-        2000, 
-        '', 
-        '"The child who listens to take good advice."', 
-        2000, 
-        '', 
-    ]}
-    speed={70}
-    deletionSpeed={70}
-    repeat={Infinity}
-    style={{ fontSize: "1rem", fontWeight: "500", color: "white" }}
+      sequence={[
+        '"The child who listens prospers."',
+        2600,
+        '',
+        '"Official Digital Gateway to Iwoland & the Royal Institution."',
+        2600,
+        '',
+      ]}
+      speed={65}
+      deletionSpeed={65}
+      repeat={Infinity}
+      className="kingdom-motto"
     />
-);
+  );
 };
 
 export default TypingEffect;
