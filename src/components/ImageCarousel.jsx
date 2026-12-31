@@ -9,6 +9,7 @@ import image2 from "../assets/images (4).jpg";
 import image4 from "../assets/687cb3f3621b80.57544337Processed.jpg";
 import palaceImage from "../assets/aafin-olodumare-palace.jpg";
 import iwoDayImage from "../assets/iwo-day-celebration.jpg";
+import oluwoPortrait from "../assets/oluwo-royal-portrait.jpg";
 
 const ImageCarousel = () => {
   return (
@@ -25,7 +26,7 @@ const ImageCarousel = () => {
       modules={[Autoplay, Pagination, Navigation]}
       className="image-carousel"
     >
-      {[image1, palaceImage, iwoDayImage, image2, image4 ].map((img, index) => (
+      {[image1, oluwoPortrait, palaceImage, iwoDayImage, image2, image4].map((img, index) => (
         <SwiperSlide key={index}>
           <img
             loading="lazy"
